@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1b2540">
+<title>درجات المرحلة الثالثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f7;--paper:#ffffff;--ink:#1b2540;--ink-2:#4b5677;--line:#d5dbe8;
+  --tooth:#ffffff;--tooth-edge:#a9b4cc;--groove-on:rgba(255,255,255,.7);--fill:#3466d6;--fill-edge:#1f4bb0;
+  --act:#1b2540;--on-act:#ffffff;--gold:#e2a23b;--on-gold:#2a1c00;--shadow:rgba(0,0,0,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1120;--paper:#141b2e;--ink:#e6ebf7;--ink-2:#a6b0c9;--line:#28324b;
+  --tooth:#1b2440;--tooth-edge:#3e4a6b;--groove-on:rgba(12,17,32,.55);--fill:#6c95f0;--fill-edge:#9db8f6;
+  --act:#6c95f0;--on-act:#0c1120;--gold:#f0b552;--on-gold:#2a1c00;--shadow:rgba(0,0,0,.4);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c1120;--paper:#141b2e;--ink:#e6ebf7;--ink-2:#a6b0c9;--line:#28324b;
+  --tooth:#1b2440;--tooth-edge:#3e4a6b;--groove-on:rgba(12,17,32,.55);--fill:#6c95f0;--fill-edge:#9db8f6;
+  --act:#6c95f0;--on-act:#0c1120;--gold:#f0b552;--on-gold:#2a1c00;--shadow:rgba(0,0,0,.4);color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.7 "Readex Pro",sans-serif;overflow-x:clip}
+::selection{background:var(--fill);color:#fff}
+input,select,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fill);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:32px 4px 20px}
+h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.15;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--ink-2);font-size:14px}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px var(--shadow)}
+.field{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
+.row{display:flex;gap:10px}
+#q{flex:1;height:56px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;direction:ltr;
+  font-weight:600;font-size:24px;letter-spacing:.4em;text-indent:.4em;font-variant-numeric:tabular-nums;caret-color:var(--fill)}
+#q::placeholder{color:var(--ink-2);opacity:.7}
+#q:focus{outline:none;border-color:var(--fill)}
+#q[aria-invalid="true"]{border-color:var(--ink);border-style:dashed}
+.go{flex:none;height:56px;padding:0 24px;border:0;border-radius:12px;background:var(--act);color:var(--on-act);font-weight:600;font-size:17px;cursor:pointer}
+.go:hover{filter:brightness(1.15)}
+.note{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.note svg{flex:none;margin-top:3px}
+.note.err{color:var(--ink);font-weight:500}
+.picks{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-top:18px}
+.picks[hidden]{display:none}
+select{width:100%;height:52px;appearance:none;-webkit-appearance:none;border:2px solid var(--line);border-radius:12px;background:var(--bg);
+  padding:0 12px 0 34px;font-weight:500;font-size:16px;cursor:pointer;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%233466d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 12px center}
+select:hover,select:focus{border-color:var(--fill)}
+select:focus{outline:none}
+
+#out:empty{display:none}
+.result{margin-top:16px;text-align:center;padding:18px 16px 20px}
+.result.in{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.meta{font-size:14px;color:var(--ink-2);direction:ltr}
+.arch{position:relative;max-width:360px;margin:6px auto 0}
+.arch svg{display:block;width:100%;height:auto;overflow:visible}
+.center{position:absolute;left:0;right:0;bottom:16%;display:flex;flex-direction:column;align-items:center}
+.center b{font-weight:700;font-size:clamp(56px,18vw,76px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;direction:ltr}
+.center span{font-size:17px;color:var(--ink-2);margin-top:4px}
+.center .word{font-weight:700;font-size:clamp(26px,8vw,32px);line-height:1.2}
+.center .word.small{font-size:clamp(20px,6vw,24px)}
+.center.txt{bottom:24%}
+.center .word+span{font-size:13px;max-width:12em;line-height:1.5;text-align:center}
+.t-out{fill:var(--tooth);stroke:var(--tooth-edge);stroke-width:1.4}
+.t-in{fill:var(--fill);stroke:var(--fill-edge);stroke-width:1.4}
+.t-g{fill:none;stroke:var(--tooth-edge);stroke-width:1.1;stroke-linecap:round;opacity:.9}
+.t-g.on{stroke:var(--groove-on)}
+.result.in .t-in{transform-box:fill-box;transform-origin:100% 50%;animation:grow .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+.title{display:inline-flex;align-items:center;gap:8px;margin:14px 6px 0;padding:4px 16px 6px;border:1.5px solid var(--gold);border-radius:999px;color:var(--ink);font-weight:700;font-size:18px}
+.title svg{color:var(--gold)}
+.badge{display:inline-flex;align-items:center;gap:6px;margin:14px 6px 0;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:16px;padding:6px 16px;border-radius:999px}
+.legend{margin:14px 0 0;font-size:13px;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.result.in,.result.in .t-in{animation:none}}
+footer{margin-top:auto;padding-top:32px;text-align:center;font-size:13px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>نتيجة الطالب</h1>
+  <p>طب الأسنان · المرحلة الثالثة · 2026–2027</p>
+</header>
+<main class="panel">
+  <form id="f" novalidate>
+    <label class="field" for="q">رمزك السري</label>
+    <div class="row">
+      <input id="q" autocomplete="off" inputmode="numeric" maxlength="5" placeholder="•••••" aria-describedby="msg">
+      <button class="go" type="submit">عرض</button>
+    </div>
+    <p class="note" id="msg"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>الرمز خاص بيك، لا تشاركه.</span></p>
+  </form>
+  <div class="picks" id="sel" hidden>
+    <div><label class="field" for="sub">المادة</label><select id="sub"></select></div>
+    <div><label class="field" for="typ">نوع الامتحان</label><select id="typ"></select></div>
+  </div>
+  <section id="out" aria-live="polite"></section>
+</main>
+<footer>إذا عندك مشكلة بالرمز أو الدرجة، راجع الأستاذ.</footer>
+</div>
+<script>
+{
+let E=[];  /* filled per student from the server: grades are not in this page */
+const API='https://emad-grades-bot.dent3-grades.workers.dev/g';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const out=$('out'),q=$('q'),sel=$('sel'),sub=$('sub'),typ=$('typ'),msgP=$('msg'),msg=msgP.querySelector('span');
+const HINT=msg.textContent,LOCK=msgP.querySelector('svg').outerHTML;
+const WARN='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 14.3 13.3H1.7Z"/><path d="M8 6.5v3"/><path d="M8 11.4v.1"/></svg>';
+let cur=null;
+const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+function mine(){return E.filter(e=>cur&&e.id in cur[1])}
+function note(t,bad){msg.textContent=t;msgP.className='note'+(bad?' err':'');msgP.querySelector('svg').outerHTML=bad?WARN:LOCK;q.setAttribute('aria-invalid',bad?'true':'false')}
+
+/* Upper arch, FDI numbering. Screen-left is the patient's right (17..11), screen-right is 21..27.
+   The grade fills the teeth in reading order, starting at 27 on the right. */
+/* Teeth drawn in occlusal view (as on a dental chart): local top = labial/buccal side, bottom = palatal side.
+   Kinds: M molar, P premolar, C canine, L lateral incisor, I central incisor. [FDI, kind, width, depth] */
+const K={M:[35,33],P:[26,28],C:[24,27],L:[22,18],I:[28,19]};
+const T=[[17,'M'],[16,'M'],[15,'P'],[14,'P'],[13,'C'],[12,'L'],[11,'I'],[21,'I'],[22,'L'],[23,'C'],[24,'P'],[25,'P'],[26,'M'],[27,'M']].map(([no,t])=>[no,t,...K[t]]);
+const cx=180,cy=208,rx=138,ry=178;
+const f1=n=>+n.toFixed(1);
+function shape(t,w,h){
+  const X=a=>f1(w*a),Y=a=>f1(h*a);
+  if(t==='M')return{o:`M${X(.16)} ${Y(.02)}Q${X(.5)} ${Y(-.07)} ${X(.86)} ${Y(.04)}Q${X(1.02)} ${Y(.12)} ${X(1)} ${Y(.45)}Q${X(1.02)} ${Y(.82)} ${X(.84)} ${Y(.98)}Q${X(.5)} ${Y(1.07)} ${X(.18)} ${Y(.97)}Q${X(-.02)} ${Y(.86)} ${X(0)} ${Y(.5)}Q${X(-.02)} ${Y(.12)} ${X(.16)} ${Y(.02)}Z`,
+    g:`M${X(.2)} ${Y(.48)}Q${X(.36)} ${Y(.44)} ${X(.5)} ${Y(.5)}Q${X(.66)} ${Y(.56)} ${X(.8)} ${Y(.5)}M${X(.46)} ${Y(.14)}Q${X(.52)} ${Y(.32)} ${X(.5)} ${Y(.5)}Q${X(.48)} ${Y(.7)} ${X(.56)} ${Y(.88)}`};
+  if(t==='P')return{o:`M${X(.5)} ${Y(0)}Q${X(.98)} ${Y(.02)} ${X(.98)} ${Y(.5)}Q${X(.96)} ${Y(1)} ${X(.5)} ${Y(1)}Q${X(.04)} ${Y(1)} ${X(.02)} ${Y(.5)}Q${X(.02)} ${Y(.02)} ${X(.5)} ${Y(0)}Z`,
+    g:`M${X(.22)} ${Y(.5)}Q${X(.5)} ${Y(.4)} ${X(.78)} ${Y(.5)}`};
+  if(t==='C')return{o:`M${X(.5)} ${Y(-.04)}Q${X(.86)} ${Y(.12)} ${X(.96)} ${Y(.5)}Q${X(.92)} ${Y(.9)} ${X(.5)} ${Y(1)}Q${X(.08)} ${Y(.9)} ${X(.04)} ${Y(.5)}Q${X(.14)} ${Y(.12)} ${X(.5)} ${Y(-.04)}Z`,
+    g:`M${X(.5)} ${Y(.14)}L${X(.5)} ${Y(.62)}`};
+  return{o:`M${X(.02)} ${Y(.42)}Q${X(.5)} ${Y(-.28)} ${X(.98)} ${Y(.42)}Q${X(.9)} ${Y(.86)} ${X(.5)} ${Y(1)}Q${X(.1)} ${Y(.86)} ${X(.02)} ${Y(.42)}Z`,
+    g:`M${X(.16)} ${Y(.38)}Q${X(.5)} ${Y(.02)} ${X(.84)} ${Y(.38)}`};
+}
+function arch(frac){
+  /* Place teeth by distance along the ellipse (not by angle) so they sit edge to edge,
+     and scale them so the row fills the arch exactly. */
+  const a0=174*Math.PI/180,a1=6*Math.PI/180,N=720,GAP=.6,len=[0];
+  for(let j=1;j<=N;j++){const t0=a0-(a0-a1)*(j-1)/N,t1=a0-(a0-a1)*j/N;
+    len.push(len[j-1]+Math.hypot(rx*(Math.cos(t1)-Math.cos(t0)),ry*(Math.sin(t1)-Math.sin(t0))))}
+  const L=len[N],sc=(L-GAP*(T.length-1))/T.reduce((a,t)=>a+t[2],0);
+  const at=d=>{let j=1;while(j<N&&len[j]<d)j++;const r=(d-len[j-1])/(len[j]-len[j-1]||1);return a0-(a0-a1)*(j-1+r)/N};
+  let acc=0,s='',n=0;
+  const k=frac*T.length;
+  T.forEach(([no,t,w0,h0],i)=>{
+    const w=f1(w0*sc),h=f1(h0*sc);
+    const ang=at(acc+w/2);acc+=w+GAP;
+    const x=cx+rx*Math.cos(ang),y=cy-ry*Math.sin(ang);
+    const rot=Math.atan2(Math.cos(ang)/rx,Math.sin(ang)/ry)*180/Math.PI;
+    const order=T.length-1-i,fr=Math.max(0,Math.min(1,k-order)),p=shape(t,w,h),id='c'+i;
+    s+=`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) translate(${-w/2} ${-h/2})">`+
+       `<path class="t-out" d="${p.o}"/>`+
+       (fr>0?`<clipPath id="${id}"><rect x="${fr>=1?-3:f1(w*(1-fr))}" y="-4" width="${w+6}" height="${h+8}"/></clipPath><path class="t-in" style="--i:${n++}" clip-path="url(#${id})" d="${p.o}"/>`:'')+
+       `<path class="t-g${fr>=.5?' on':''}" d="${p.g}"/></g>`;
+  });
+  return `<svg viewBox="0 0 360 230" aria-hidden="true">${s}</svg>`;
+}
+function fillTypes(){
+  const ex=mine().filter(e=>e.subject===sub.value);
+  typ.innerHTML=opt('',sub.value?'اختر':'اختر المادة أولاً')+ex.map(e=>opt(e.id,e.type)).join('');
+  typ.disabled=!ex.length;
+  if(ex.length===1)typ.value=ex[0].id;
+  show();
+}
+function show(){
+  const e=E.find(x=>x.id===typ.value);
+  if(!e){out.innerHTML='';return}
+  const g=String(cur[1][e.id]==null?'':cur[1][e.id]).trim(),max=e.max,v=parseFloat(g);
+  let h=`<div class="result in"><div class="meta">${esc(e.subject)} — ${esc(e.type)}</div>`;
+  if(g===''){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word small">ماكو درجة</div><span>راجع الأستاذ</span></div></div>`}
+  else if(isNaN(v)){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word">${esc(g)}</div></div></div>`}
+  else{
+    const frac=Math.max(0,Math.min(1,v/max));
+    h+=`<div class="arch" role="img" aria-label="${esc(g)} من ${max}">${arch(frac)}<div class="center"><b>${esc(g)}</b><span>من ${max}</span></div></div>`;
+  }
+  if(cur[2])h+=`<div class="title"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M2 5l4 3.5L10 2l4 6.5L18 5l-1.6 8.5H3.6z"/><rect x="3.4" y="14" width="13.2" height="1.6" rx=".8"/></svg>${esc(cur[2])}</div>`;
+  if(e.id==='exam1'&&cur[0])h+=`<div class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1 4.1 13.3l.9-4.3-3.3-3 4.4-.5z"/></svg>${esc(cur[0])}</div>`;
+  out.innerHTML=h+'</div>';
+}
+function digits(s){return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'')}
+let busy=false;
+async function find(){
+  if(busy)return;
+  const k=digits(q.value);
+  cur=null;sel.hidden=true;out.innerHTML='';
+  if(k.length!==5){note('الرمز يتكوّن من 5 أرقام. تأكد منه وحاول مرة ثانية.',true);q.focus();return}
+  const btn=$('f').querySelector('button');
+  busy=true;btn.disabled=true;note('جاري البحث…',false);
+  let res=null,st=0;
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({code:k})});st=r.status;res=await r.json()}catch(e){}
+  busy=false;btn.disabled=false;
+  if(!res){note('ما كدرنا نتصل. تأكد من الإنترنت وحاول مرة ثانية.',true);return}
+  if(res.err==='limit'){note('حاولت هواية مرات برمز غلط. انتظر شوية وحاول بعدين.',true);return}
+  if(!res.r){note('هذا الرمز غير صحيح. تأكد من الأرقام وحاول مرة ثانية.',true);q.focus();return}
+  if(digits(q.value)!==k)return;
+  E=res.E;cur=res.r;q.value=k;q.dataset.k=k;note(HINT,false);
+  const subs=[...new Set(mine().map(e=>e.subject))];
+  sub.innerHTML=opt('','اختر')+subs.map(s=>opt(s,s)).join('');
+  if(subs.length===1)sub.value=subs[0];
+  sel.hidden=false;fillTypes();
+}
+sub.addEventListener('change',fillTypes);
+typ.addEventListener('change',show);
+$('f').addEventListener('submit',e=>{e.preventDefault();find()});
+/* Results show only after pressing عرض. Editing the code hides the previous result. */
+q.addEventListener('input',()=>{if(cur&&digits(q.value)!==q.dataset.k){cur=null;sel.hidden=true;out.innerHTML=''}if(msgP.classList.contains('err'))note(HINT,false)});
+}
+</script>
+</body>
+</html>
