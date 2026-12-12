@@ -2,9 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1b2540">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1120">
 <title>درجات المرحلة الثالثة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +16,7 @@
   --tooth:#ffffff;--tooth-edge:#a9b4cc;--groove-on:rgba(255,255,255,.7);--fill:#3466d6;--fill-edge:#1f4bb0;
   --act:#1b2540;--on-act:#ffffff;--gold:#e2a23b;--on-gold:#2a1c00;--shadow:rgba(0,0,0,.08);
   color-scheme:light;
+  --ease-out:cubic-bezier(.23,1,.32,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0c1120;--paper:#141b2e;--ink:#e6ebf7;--ink-2:#a6b0c9;--line:#28324b;
@@ -28,25 +30,50 @@
 }
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg)}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,summary,select{touch-action:manipulation}
+button,summary{-webkit-user-select:none;user-select:none}
 body{margin:0;color:var(--ink);font:16px/1.7 "Readex Pro",sans-serif;overflow-x:clip}
 ::selection{background:var(--fill);color:#fff}
 input,select,button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--fill);outline-offset:3px}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px 32px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-header{padding:32px 4px 20px}
-h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.15;text-wrap:balance}
-header p{margin:6px 0 0;color:var(--ink-2);font-size:14px}
+.wrap{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:36px 4px 22px}
+.mark{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--act);color:var(--on-act);box-shadow:0 8px 18px -8px var(--shadow)}
+h1{margin:0;font-weight:700;font-size:clamp(26px,7.4vw,32px);line-height:1.15;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--ink-2);font-size:14px;line-height:1.5}
 
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px var(--shadow)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 20px;
+  box-shadow:0 1px 2px var(--shadow),0 12px 32px -12px var(--shadow)}
+/* Entrance: header then panel, once on load */
+.enter{animation:enter .4s var(--ease-out) both}
+.enter+.enter{animation-delay:.06s}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.steps{list-style:none;display:flex;gap:6px;margin:18px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-2)}
+.steps[hidden]{display:none}
+.steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;line-height:1.4}
+.steps li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);color:var(--ink);font-size:13px;font-weight:600}
+.steps li:first-child b{border-color:var(--act);background:var(--act);color:var(--on-act)}
 .field{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
 .row{display:flex;gap:10px}
 #q{flex:1;height:56px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;direction:ltr;
   font-weight:600;font-size:24px;letter-spacing:.4em;text-indent:.4em;font-variant-numeric:tabular-nums;caret-color:var(--fill)}
 #q::placeholder{color:var(--ink-2);opacity:.7}
-#q:focus{outline:none;border-color:var(--fill)}
+#q{transition:border-color .2s,box-shadow .2s,background-color .2s}
+#q:focus{outline:none;border-color:var(--fill);background:var(--paper);box-shadow:0 0 0 4px color-mix(in srgb,var(--fill) 18%,transparent)}
 #q[aria-invalid="true"]{border-color:var(--ink);border-style:dashed}
-.go{flex:none;height:56px;padding:0 24px;border:0;border-radius:12px;background:var(--act);color:var(--on-act);font-weight:600;font-size:17px;cursor:pointer}
-.go:hover{filter:brightness(1.15)}
+#q[aria-invalid="true"].shake{animation:shake .32s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{25%{transform:translateX(5px)}50%{transform:translateX(-4px)}75%{transform:translateX(2px)}}
+.go{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 22px;border:0;border-radius:12px;
+  background:var(--act);color:var(--on-act);font-weight:600;font-size:17px;cursor:pointer;
+  transition:transform .16s var(--ease-out),box-shadow .16s,filter .16s}
+.go svg{transition:transform .2s var(--ease-out)}
+.go:active{transform:translateY(0) scale(.97);box-shadow:none;transition-duration:.06s}
+.go:disabled{cursor:progress;filter:none;transform:none;box-shadow:none}
+.go:disabled svg{display:none}
+.go:disabled::after{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-inline-start-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}}
 .note{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2)}
 .note svg{flex:none;margin-top:3px}
 .note.err{color:var(--ink);font-weight:500}
@@ -56,18 +83,27 @@ select{width:100%;height:52px;appearance:none;-webkit-appearance:none;border:2px
   padding:0 12px 0 34px;font-weight:500;font-size:16px;cursor:pointer;text-overflow:ellipsis;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%233466d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5.5l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:left 12px center}
-select:hover,select:focus{border-color:var(--fill)}
-select:focus{outline:none}
+select{transition:border-color .2s,box-shadow .2s,background-color .2s}
+select:focus{border-color:var(--fill)}
+select:focus{outline:none;background-color:var(--paper);box-shadow:0 0 0 4px color-mix(in srgb,var(--fill) 18%,transparent)}
+select:disabled{cursor:not-allowed;opacity:.6}
+@media (max-width:360px){
+  #q{font-size:21px;letter-spacing:.22em;text-indent:.22em}
+  .go{padding:0 16px}
+}
+@media (max-width:360px){.picks{grid-template-columns:1fr}}
+.picks:not([hidden]){animation:enter .3s var(--ease-out) both}
 
 #out:empty{display:none}
 .result{margin-top:16px;text-align:center;padding:18px 16px 20px}
-.result.in{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.result.in{animation:rise .35s var(--ease-out) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .meta{font-size:14px;color:var(--ink-2);direction:ltr}
 .arch{position:relative;max-width:360px;margin:6px auto 0}
 .arch svg{display:block;width:100%;height:auto;overflow:visible}
 .center{position:absolute;left:0;right:0;bottom:16%;display:flex;flex-direction:column;align-items:center}
 .center b{font-weight:700;font-size:clamp(56px,18vw,76px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;direction:ltr}
+.center b.long{font-size:clamp(46px,14vw,62px)}
 .center span{font-size:17px;color:var(--ink-2);margin-top:4px}
 .center .word{font-weight:700;font-size:clamp(26px,8vw,32px);line-height:1.2}
 .center .word.small{font-size:clamp(20px,6vw,24px)}
@@ -77,7 +113,7 @@ select:focus{outline:none}
 .t-in{fill:var(--fill);stroke:var(--fill-edge);stroke-width:1.4}
 .t-g{fill:none;stroke:var(--tooth-edge);stroke-width:1.1;stroke-linecap:round;opacity:.9}
 .t-g.on{stroke:var(--groove-on)}
-.result.in .t-in{transform-box:fill-box;transform-origin:100% 50%;animation:grow .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+.result.in .t-in{transform-box:fill-box;transform-origin:100% 50%;animation:grow .4s var(--ease-out) both;animation-delay:calc(var(--i) * 35ms + 120ms)}
 @keyframes grow{from{transform:scaleX(0)}}
 .title{display:inline-flex;align-items:center;gap:8px;margin:14px 6px 0;padding:4px 16px 6px;border:1.5px solid var(--gold);border-radius:999px;color:var(--ink);font-weight:700;font-size:18px}
 .title svg{color:var(--gold)}
@@ -85,7 +121,7 @@ select:focus{outline:none}
 .legend{margin:14px 0 0;font-size:13px;color:var(--ink-2)}
 .dist{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);text-align:right}
 .dist h2{margin:0 0 4px;font-size:15px;font-weight:600}
-.cat{display:inline-flex;align-items:center;gap:8px;margin:14px 6px 0;padding:5px 16px 6px;border-radius:999px;background:var(--fill);color:#fff;font-weight:700;font-size:17px}
+.cat{display:inline-flex;align-items:center;gap:8px;margin:14px 6px 0;padding:5px 16px 6px;border-radius:999px;background:var(--act);color:var(--on-act);font-weight:700;font-size:17px}
 .cat small{font-weight:500;font-size:13px;opacity:.85}
 .cap{margin:2px 0 8px;font-size:14px;color:var(--ink-2)}
 .cap b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -99,30 +135,55 @@ select:focus{outline:none}
 .cats b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .cats .me{border-color:var(--fill);box-shadow:inset 0 0 0 1px var(--fill)}
 details.all{margin:12px 0 0;font-size:14px}
-details.all summary{cursor:pointer;color:var(--fill);font-weight:500}
+details.all summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--fill);font-weight:500;
+  background:linear-gradient(currentColor,currentColor) no-repeat right bottom 10px/0 1.5px;transition:background-size .25s var(--ease-out)}
+.cats div{transition:transform .2s var(--ease-out)}
+.cats .me{transform:translateY(-2px)}
 .tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:10px 0 0}
 .tbl div{display:flex;justify-content:space-between;gap:6px;padding:4px 10px;border-radius:8px;background:var(--bg);font-variant-numeric:tabular-nums}
 .tbl div span{color:var(--ink-2)}
 .tbl .me{outline:2px solid var(--fill)}
-@media (prefers-reduced-motion:reduce){.result.in,.result.in .t-in{animation:none}}
+/* Hover only for a real mouse: on touch, :hover sticks after a tap */
+@media (hover:hover) and (pointer:fine){
+  #q:hover{border-color:var(--tooth-edge)}
+  .go:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px -8px var(--shadow);filter:brightness(1.08)}
+  .go:hover:not(:disabled) svg{transform:translateX(-3px)}
+  select:hover{border-color:var(--fill)}
+  details.all summary:hover{background-size:100% 1.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .result.in .t-in,#q.shake{animation:none}
+  .result.in,.enter,.picks:not([hidden]){animation:fade .2s ease both}
+  .go:disabled::after{animation-duration:1.4s}
+  .go,.go svg,#q,select,.cats div,details.all summary{transition:none}
+  .go:hover,.go:active,.go:hover svg{transform:none}
+}
 footer{margin-top:auto;padding-top:32px;text-align:center;font-size:13px;color:var(--ink-2)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>نتيجة الطالب</h1>
-  <p>طب الأسنان · المرحلة الثالثة · 2026–2027</p>
+<header class="enter">
+  <span class="mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.6 0-4 2-4 4.6 0 2.3 1 3.6 1.6 5.6.6 2 .8 6.8 2.6 6.8 1.6 0 1.6-4.4 2.4-5.8.4-.7 1.4-.7 1.8 0 .8 1.4.8 5.8 2.4 5.8 1.8 0 2-4.8 2.6-6.8.6-2 1.6-3.3 1.6-5.6 0-2.6-1.4-4.6-4-4.6-1.8 0-2.6 1-4.5 1s-2.7-1-4.5-1Z"/></svg></span>
+  <div>
+    <h1>نتيجة الطالب</h1>
+    <p>طب الأسنان · المرحلة الثالثة · 2026–2027</p>
+  </div>
 </header>
-<main class="panel">
+<main class="panel enter">
   <form id="f" novalidate>
     <label class="field" for="q">رمزك السري</label>
     <div class="row">
-      <input id="q" autocomplete="off" inputmode="numeric" maxlength="5" placeholder="•••••" aria-describedby="msg">
-      <button class="go" type="submit">عرض</button>
+      <input id="q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" inputmode="numeric" maxlength="5" placeholder="•••••" aria-describedby="msg">
+      <button class="go" type="submit">عرض<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
     </div>
-    <p class="note" id="msg"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>الرمز خاص بيك، لا تشاركه.</span></p>
+    <p class="note" id="msg" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>الرمز خاص بيك، لا تشاركه.</span></p>
   </form>
+  <ol class="steps" id="steps">
+    <li><b>1</b>اكتب رمزك</li>
+    <li><b>2</b>اختر المادة</li>
+    <li><b>3</b>شوف درجتك</li>
+  </ol>
   <div class="picks" id="sel" hidden>
     <div><label class="field" for="sub">المادة</label><select id="sub"></select></div>
     <div><label class="field" for="typ">نوع الامتحان</label><select id="typ"></select></div>
@@ -143,7 +204,10 @@ const WARN='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="
 let cur=null;
 const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
 function mine(){return E.filter(e=>cur&&e.id in cur[1])}
-function note(t,bad){msg.textContent=t;msgP.className='note'+(bad?' err':'');msgP.querySelector('svg').outerHTML=bad?WARN:LOCK;q.setAttribute('aria-invalid',bad?'true':'false')}
+function note(t,bad){msg.textContent=t;msgP.className='note'+(bad?' err':'');msgP.querySelector('svg').outerHTML=bad?WARN:LOCK;q.setAttribute('aria-invalid',bad?'true':'false');
+  if(bad){q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake')}}
+const steps=$('steps');
+new MutationObserver(()=>{steps.hidden=!sel.hidden}).observe(sel,{attributes:true,attributeFilter:['hidden']});
 
 /* Upper arch, FDI numbering. Screen-left is the patient's right (17..11), screen-right is 21..27.
    The grade fills the teeth in reading order, starting at 27 on the right. */
@@ -197,22 +261,24 @@ function fillTypes(){
 const CATS=[[90,'امتياز'],[80,'جيد جداً'],[70,'جيد'],[60,'متوسط'],[50,'مقبول'],[0,'ضعيف']];
 const catOf=(v,max)=>CATS.find(c=>v/max*100>=c[0]-1e-9)[1];
 const ar=n=>String(n);
+const PL=new Intl.PluralRules('ar');
+const stu=c=>({zero:`${c} طالب`,one:'طالب واحد',two:'طالبان',few:`${c} طلاب`,many:`${c} طالباً`,other:`${c} طالب`})[PL.select(c)];
 function dist(e,v){
   const n=e.n||{},keys=Object.keys(n);if(!keys.length)return '';
   const total=keys.reduce((a,k)=>a+n[k],0),half=keys.some(k=>k.includes('.'))||String(v).includes('.'),st=half?.5:1;
   const vals=[];for(let x=0;x<=e.max+1e-9;x+=st)vals.push(+x.toFixed(1));
-  const cnt=x=>n[String(x)]||0,top=Math.max(...vals.map(cnt)),W=320,H=110,bw=W/vals.length,gap=Math.min(3,bw*.25);
+  const cnt=x=>n[String(x)]||0,top=Math.max(...vals.map(cnt)),W=320,H=110,M=12,bw=W/vals.length,gap=Math.min(3,bw*.25);
   let s='';
-  vals.forEach((x,i)=>{const c=cnt(x),h=c?Math.max(3,c/top*H):0,me=x===v,X=f1(i*bw+gap/2);
+  vals.forEach((x,i)=>{const c=cnt(x),h=c?Math.max(3,c/top*H):0,me=x===v,X=f1(M+i*bw+gap/2);
     if(h)s+=`<rect class="b${me?' me':''}" x="${X}" y="${f1(18+H-h)}" width="${f1(bw-gap)}" height="${f1(h)}" rx="2"><title>${x}: ${c}</title></rect>`;
-    if(me&&c)s+=`<text class="me" x="${f1(i*bw+bw/2)}" y="${f1(18+H-h-5)}" text-anchor="middle">${c}</text>`;
-    if(me||x===0||x===e.max)s+=`<text${me?' class="me"':''} x="${f1(i*bw+bw/2)}" y="${18+H+15}" text-anchor="middle">${x}</text>`;});
+    if(me&&c)s+=`<text class="me" x="${f1(M+i*bw+bw/2)}" y="${f1(18+H-h-5)}" text-anchor="middle">${c}</text>`;
+    if(me||x===0||x===e.max)s+=`<text${me?' class="me"':''} x="${f1(M+i*bw+bw/2)}" y="${18+H+15}" text-anchor="middle">${x}</text>`;});
   const same=cnt(v),mine=catOf(v,e.max);
   const cc=CATS.map(([p,t])=>[t,keys.filter(k=>catOf(+k,e.max)===t).reduce((a,k)=>a+n[k],0)]);
-  return `<div class="dist"><h2>توزيع الدرجات</h2><p class="cap"><b>${same}</b> ${same===1?'طالب':'طلاب'} أخذوا نفس درجتك (${esc(v)}) من أصل <b>${total}</b></p>`+
-    `<svg class="hist" viewBox="0 0 ${W} ${18+H+20}" role="img" aria-label="عدد الطلاب لكل درجة">${s}</svg>`+
+  return `<div class="dist"><h2>توزيع الدرجات</h2><p class="cap">نفس درجتك (${esc(v)}) أخذها <b>${stu(same)}</b> من أصل <b>${total}</b></p>`+
+    `<svg class="hist" viewBox="0 0 ${W+2*M} ${18+H+20}" role="img" aria-label="عدد الطلاب لكل درجة">${s}</svg>`+
     `<div class="cats">${cc.map(([t,c])=>`<div${t===mine?' class="me"':''}><b>${c}</b>${t}</div>`).join('')}</div>`+
-    `<details class="all"><summary>عدد الطلاب لكل درجة</summary><div class="tbl">${vals.slice().reverse().filter(x=>cnt(x)).map(x=>`<div${x===v?' class="me"':''}><b>${x}</b><span>${cnt(x)} طالب</span></div>`).join('')}</div></details></div>`;
+    `<details class="all"><summary>عدد الطلاب لكل درجة</summary><div class="tbl">${vals.slice().reverse().filter(x=>cnt(x)).map(x=>`<div${x===v?' class="me"':''}><b>${x}</b><span>${stu(cnt(x))}</span></div>`).join('')}</div></details></div>`;
 }
 function show(){
   const e=E.find(x=>x.id===typ.value);
@@ -223,7 +289,7 @@ function show(){
   else if(isNaN(v)){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word">${esc(g)}</div></div></div>`}
   else{
     const frac=Math.max(0,Math.min(1,v/max));
-    h+=`<div class="arch" role="img" aria-label="${esc(g)} من ${max}">${arch(frac)}<div class="center"><b>${esc(g)}</b><span>من ${max}</span></div></div>`;
+    h+=`<div class="arch" role="img" aria-label="${esc(g)} من ${max}">${arch(frac)}<div class="center"><b${g.length>=3?' class="long"':''}>${esc(g)}</b><span>من ${max}</span></div></div>`;
     h+=`<div class="cat">${catOf(v,max)}</div>`;
   }
   if(cur[2])h+=`<div class="title"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M2 5l4 3.5L10 2l4 6.5L18 5l-1.6 8.5H3.6z"/><rect x="3.4" y="14" width="13.2" height="1.6" rx=".8"/></svg>${esc(cur[2])}</div>`;
@@ -239,10 +305,10 @@ async function find(){
   cur=null;sel.hidden=true;out.innerHTML='';
   if(k.length!==5){note('الرمز يتكوّن من 5 أرقام. تأكد منه وحاول مرة ثانية.',true);q.focus();return}
   const btn=$('f').querySelector('button');
-  busy=true;btn.disabled=true;note('جاري البحث…',false);
+  busy=true;btn.disabled=true;btn.setAttribute('aria-busy','true');note('جاري البحث…',false);
   let res=null,st=0;
   try{const r=await fetch(API,{method:'POST',body:JSON.stringify({code:k})});st=r.status;res=await r.json()}catch(e){}
-  busy=false;btn.disabled=false;
+  busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');
   if(!res){note('ما كدرنا نتصل. تأكد من الإنترنت وحاول مرة ثانية.',true);return}
   if(res.err==='limit'){note('حاولت هواية مرات برمز غلط. انتظر شوية وحاول بعدين.',true);return}
   if(!res.r){note('هذا الرمز غير صحيح. تأكد من الأرقام وحاول مرة ثانية.',true);q.focus();return}
