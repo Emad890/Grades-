@@ -260,7 +260,6 @@ function fillTypes(){
 }
 const CATS=[[90,'امتياز'],[80,'جيد جداً'],[70,'جيد'],[60,'متوسط'],[50,'مقبول'],[0,'ضعيف']];
 const catOf=(v,max)=>CATS.find(c=>v/max*100>=c[0]-1e-9)[1];
-const ar=n=>String(n);
 const PL=new Intl.PluralRules('ar');
 const stu=c=>({zero:`${c} طالب`,one:'طالب واحد',two:'طالبان',few:`${c} طلاب`,many:`${c} طالباً`,other:`${c} طالب`})[PL.select(c)];
 function dist(e,v){
@@ -277,7 +276,7 @@ function dist(e,v){
   const cc=CATS.map(([p,t])=>[t,keys.filter(k=>catOf(+k,e.max)===t).reduce((a,k)=>a+n[k],0)]);
   return `<div class="dist"><h2>توزيع الدرجات</h2><p class="cap">نفس درجتك (${esc(v)}) أخذها <b>${stu(same)}</b> من أصل <b>${total}</b></p>`+
     `<svg class="hist" viewBox="0 0 ${W+2*M} ${18+H+20}" role="img" aria-label="عدد الطلاب لكل درجة">${s}</svg>`+
-    `<div class="cats">${cc.map(([t,c])=>`<div${t===mine?' class="me"':''}><b>${c}</b>${t}</div>`).join('')}</div>`+
+    (e.nocat?'':`<div class="cats">${cc.map(([t,c])=>`<div${t===mine?' class="me"':''}><b>${c}</b>${t}</div>`).join('')}</div>`)+
     `<details class="all"><summary>عدد الطلاب لكل درجة</summary><div class="tbl">${vals.slice().reverse().filter(x=>cnt(x)).map(x=>`<div${x===v?' class="me"':''}><b>${x}</b><span>${stu(cnt(x))}</span></div>`).join('')}</div></details></div>`;
 }
 function show(){
@@ -290,7 +289,7 @@ function show(){
   else{
     const frac=Math.max(0,Math.min(1,v/max));
     h+=`<div class="arch" role="img" aria-label="${esc(g)} من ${max}">${arch(frac)}<div class="center"><b${g.length>=3?' class="long"':''}>${esc(g)}</b><span>من ${max}</span></div></div>`;
-    h+=`<div class="cat">${catOf(v,max)}</div>`;
+    if(!e.nocat)h+=`<div class="cat">${catOf(v,max)}</div>`;  /* nocat: bonus/total columns get no grade band */
   }
   if(cur[2])h+=`<div class="title"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor" aria-hidden="true"><path d="M2 5l4 3.5L10 2l4 6.5L18 5l-1.6 8.5H3.6z"/><rect x="3.4" y="14" width="13.2" height="1.6" rx=".8"/></svg>${esc(cur[2])}</div>`;
   if(e.id==='exam1'&&cur[0])h+=`<div class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.1 4.1 13.3l.9-4.3-3.3-3 4.4-.5z"/></svg>${esc(cur[0])}</div>`;
