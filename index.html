@@ -153,6 +153,7 @@ details.all summary{display:inline-flex;align-items:center;min-height:44px;curso
 }
 .result{position:relative}
 .stk{position:absolute;top:6px;left:6px;width:clamp(68px,20vw,92px);height:auto;border-radius:16px;border:4px solid var(--paper);box-shadow:0 4px 14px var(--shadow);transform:rotate(-9deg);z-index:2}
+.result.has-stk .meta{padding-inline:calc(clamp(68px,20vw,92px) + 12px);min-height:clamp(40px,12vw,56px);display:flex;align-items:center;justify-content:center;line-height:1.4}
 .result.in .stk{animation:stick .5s cubic-bezier(.34,1.56,.64,1) .25s both}
 @keyframes stick{from{opacity:0;transform:rotate(-30deg) scale(.4)}}
 @media (prefers-reduced-motion:reduce){
@@ -287,7 +288,7 @@ function show(){
   const e=E.find(x=>x.id===typ.value);
   if(!e){out.innerHTML='';return}
   const g=String(cur[1][e.id]==null?'':cur[1][e.id]).trim(),max=e.max,v=parseFloat(g);
-  let h=`<div class="result in"><div class="meta">${esc(e.subject)} — ${esc(e.type)}</div>`;
+  let h=`<div class="result in${STK?' has-stk':''}"><div class="meta">${esc(e.subject)} — ${esc(e.type)}</div>`;
   if(STK)h+=`<img class="stk" src="${STK}" alt="">`;  /* personal sticker, sent by the server only with that code */
   if(g===''){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word small">ماكو درجة</div><span>راجع الأستاذ</span></div></div>`}
   else if(isNaN(v)){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word">${esc(g)}</div></div></div>`}
