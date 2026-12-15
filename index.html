@@ -151,6 +151,10 @@ details.all summary{display:inline-flex;align-items:center;min-height:44px;curso
   select:hover{border-color:var(--fill)}
   details.all summary:hover{background-size:100% 1.5px}
 }
+.result{position:relative}
+.stk{position:absolute;top:6px;left:6px;width:clamp(68px,20vw,92px);height:auto;border-radius:16px;border:4px solid var(--paper);box-shadow:0 4px 14px var(--shadow);transform:rotate(-9deg);z-index:2}
+.result.in .stk{animation:stick .5s cubic-bezier(.34,1.56,.64,1) .25s both}
+@keyframes stick{from{opacity:0;transform:rotate(-30deg) scale(.4)}}
 @media (prefers-reduced-motion:reduce){
   .result.in .t-in,#q.shake{animation:none}
   .result.in,.enter,.picks:not([hidden]){animation:fade .2s ease both}
@@ -284,6 +288,7 @@ function show(){
   if(!e){out.innerHTML='';return}
   const g=String(cur[1][e.id]==null?'':cur[1][e.id]).trim(),max=e.max,v=parseFloat(g);
   let h=`<div class="result in"><div class="meta">${esc(e.subject)} — ${esc(e.type)}</div>`;
+  if(STK)h+=`<img class="stk" src="${STK}" alt="">`;  /* personal sticker, sent by the server only with that code */
   if(g===''){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word small">ماكو درجة</div><span>راجع الأستاذ</span></div></div>`}
   else if(isNaN(v)){h+=`<div class="arch">${arch(0)}<div class="center txt"><div class="word">${esc(g)}</div></div></div>`}
   else{
@@ -297,7 +302,7 @@ function show(){
   out.innerHTML=h+'</div>';
 }
 function digits(s){return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'')}
-let busy=false;
+let busy=false,STK='';
 async function find(){
   if(busy)return;
   const k=digits(q.value);
@@ -312,7 +317,7 @@ async function find(){
   if(res.err==='limit'){note('حاولت هواية مرات برمز غلط. انتظر شوية وحاول بعدين.',true);return}
   if(!res.r){note('هذا الرمز غير صحيح. تأكد من الأرقام وحاول مرة ثانية.',true);q.focus();return}
   if(digits(q.value)!==k)return;
-  E=res.E;cur=res.r;q.value=k;q.dataset.k=k;note(HINT,false);
+  E=res.E;cur=res.r;STK=typeof res.s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(res.s)?res.s:'';q.value=k;q.dataset.k=k;note(HINT,false);
   const subs=[...new Set(mine().map(e=>e.subject))];
   sub.innerHTML=opt('','اختر')+subs.map(s=>opt(s,s)).join('');
   if(subs.length===1)sub.value=subs[0];
@@ -322,7 +327,7 @@ sub.addEventListener('change',fillTypes);
 typ.addEventListener('change',show);
 $('f').addEventListener('submit',e=>{e.preventDefault();find()});
 /* Results show only after pressing عرض. Editing the code hides the previous result. */
-q.addEventListener('input',()=>{if(cur&&digits(q.value)!==q.dataset.k){cur=null;sel.hidden=true;out.innerHTML=''}if(msgP.classList.contains('err'))note(HINT,false)});
+q.addEventListener('input',()=>{if(cur&&digits(q.value)!==q.dataset.k){cur=null;STK='';sel.hidden=true;out.innerHTML=''}if(msgP.classList.contains('err'))note(HINT,false)});
 }
 </script>
 </body>
